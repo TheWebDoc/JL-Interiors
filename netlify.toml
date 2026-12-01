@@ -1,0 +1,6 @@
+[build]
+  command = "pnpm --filter @workspace/jl-interiors run build:netlify"
+  publish = "artifacts/jl-interiors/dist/netlify"
+
+[build.environment]
+  NODE_VERSION = "24"

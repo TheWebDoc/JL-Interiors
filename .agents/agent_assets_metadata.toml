@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "FlUz4r8v_mzGeFbhSVDkO"
+uri = "file://generated-artifacts/netlify/jl-interiors-netlify.zip"
+type = "unspecified"
+title = "JL Interiors — Netlify upload package"
+description = "Unzip this download, then upload the jl-interiors-netlify folder to Netlify. Includes setup instructions for forms and the Wix-managed domain."
+logical_id = "b4d808ba-8fe9-46f5-abd3-9cca31f660de"
+content_hash = "sha256:5c2bb3b64750b6afe7fc6c8d1b339436ce6270b99430c0b88f3b6d58543c06f6"
+size = 9533681
+mtime_ms = 1796089688125
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:51d473bf-16aa-4b3a-87b9-0c4add84a788/b4d808ba-8fe9-46f5-abd3-9cca31f660de/9f92f8ed-9b83-446b-9759-62d31386f7c6"
+storage_version_token = "1796089744411991"
+content_type = "application/octet-stream"

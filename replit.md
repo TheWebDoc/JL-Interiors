@@ -27,16 +27,20 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Netlify exports use native Netlify Forms, while the Replit preview retains database-backed enquiries.
+  **Why:** The requested Netlify website must run without a Replit API/database dependency, without breaking the existing preview.
+- Build the manual upload package with `node scripts/package-jl-netlify.mjs`. Follow `artifacts/jl-interiors/NETLIFY-SETUP.md` for form detection, notifications and domain cutover. Never change Wix DNS before testing the Netlify forms.
 
 ## Product
 
 The website includes Home, Renovations, Services, four dedicated service pages, Projects, About Us, Careers and Contact.
 Enquiries are saved to PostgreSQL and receive a reference number. Email notifications are not connected; do not claim email delivery or guaranteed follow-up. There is deliberately no public enquiry-list endpoint.
+That describes the Replit preview. The separate Netlify build submits to Netlify Forms and has no reference number. Enable Netlify form detection and configure/verify recipient notifications after uploading; code alone does not enable those account settings. Existing database enquiries are not migrated or deleted.
 
 ## User preferences
 
 This is the user's client's website. Preserve the original wording, logo, photos, fonts, colours and branding from jlinteriors.ca. The requested changes are faster loading, conversion-focused presentation, a hero contact form, more CTAs and four separate service pages.
+The user wants to host the website on Netlify; the domain is currently managed through Wix. Keep email DNS records intact during the website cutover.
 
 ## Gotchas
 

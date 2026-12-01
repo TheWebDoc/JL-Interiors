@@ -18,6 +18,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   </head>
   <body>
+    <!-- Netlify detects this static form before the React app is rendered. -->
+    <form name="jl-quote-request" method="POST" data-netlify="true" data-netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="jl-quote-request" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="service" />
+      <textarea name="message"></textarea>
+      <input type="text" name="website" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

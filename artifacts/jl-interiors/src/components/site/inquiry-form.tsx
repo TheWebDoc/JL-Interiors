@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useSubmitInquiry } from "@workspace/api-client-react";
+import { useMutation } from "@tanstack/react-query";
+import { submitInquiry } from "@workspace/api-client-react";
+import { NETLIFY_FORM_NAME, submitNetlifyInquiry } from "@/lib/netlify-inquiry";
 import { ArrowRight, CheckCircle2, AlertTriangle, Loader2, Phone } from "lucide-react";
 import { SERVICE_OPTIONS, PHONE, PHONE_HREF, type ServiceKey } from "@/lib/site";
 
@@ -26,8 +28,15 @@ type Props = {
 };
 
 export function InquiryForm({ defaultService = "General Inquiry", variant = "light", compact = false, idPrefix = "inq", heading, sub }: Props) {
-  const mutation = useSubmitInquiry();
-  const [receipt, setReceipt] = useState<{ reference: string; message: string } | null>(null);
+  const isNetlify = import.meta.env.MODE === "netlify";
+  const mutation = useMutation({
+    mutationFn: (data: Values): Promise<{ reference?: string; message: string }> =>
+      isNetlify
+        ? submitNetlifyInquiry(data, import.meta.env.BASE_URL)
+        : submitInquiry(data),
+    retry: false,
+  });
+  const [receipt, setReceipt] = useState<{ reference?: string; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -40,14 +49,12 @@ export function InquiryForm({ defaultService = "General Inquiry", variant = "lig
     setError(null);
     try {
       const res = await mutation.mutateAsync({
-        data: {
           name: v.name,
           email: v.email,
           phone: v.phone ? v.phone : undefined,
           service: v.service,
           message: v.message,
           website: v.website ? v.website : undefined,
-        },
       });
       setReceipt(res);
       form.reset({ name: "", email: "", phone: "", service: defaultService, message: "", website: "" });
@@ -69,14 +76,14 @@ export function InquiryForm({ defaultService = "General Inquiry", variant = "lig
     return (
       <div role="status" aria-live="polite" data-testid="status-inquiry-success" className={`p-7 ${dark ? "bg-white/5 border border-white/15 text-white" : "bg-white border border-[hsl(var(--border))] text-[#092E4C]"}`}>
         <CheckCircle2 className="h-9 w-9 text-[#FD5521]" aria-hidden />
-        <h3 className="mt-4 text-2xl font-bold">Enquiry saved.</h3>
+        <h3 className="mt-4 text-2xl font-bold">{isNetlify ? "Thank you for your enquiry." : "Enquiry saved."}</h3>
         <p className={`mt-2 ${dark ? "text-white/75" : "text-slate-600"}`}>{receipt.message}</p>
-        <div className={`mt-5 inline-block px-4 py-3 border-l-4 border-[#FD5521] ${dark ? "bg-white/10" : "bg-[#F7F7F7]"}`}>
+        {receipt.reference && <div className={`mt-5 inline-block px-4 py-3 border-l-4 border-[#FD5521] ${dark ? "bg-white/10" : "bg-[#F7F7F7]"}`}>
           <div className="font-nav text-[11px] uppercase tracking-[0.2em] opacity-70">Your reference</div>
           <div className="font-display text-xl font-bold tracking-wide" data-testid="text-inquiry-reference">{receipt.reference}</div>
-        </div>
+        </div>}
         <p className={`mt-5 text-sm ${dark ? "text-white/65" : "text-slate-500"}`}>
-          Your details have been saved for our team. Need us sooner? Call <a className="underline text-[#FD5521]" href={PHONE_HREF}>{PHONE}</a>.
+          Need us sooner? Call <a className="underline text-[#FD5521]" href={PHONE_HREF}>{PHONE}</a>.
         </p>
         <button type="button" onClick={() => setReceipt(null)} className={`mt-5 text-sm underline ${dark ? "text-white" : "text-[#2B5672]"}`} data-testid="button-inquiry-another">
           Send another enquiry
@@ -86,7 +93,8 @@ export function InquiryForm({ defaultService = "General Inquiry", variant = "lig
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={dark ? "text-white" : "text-[#092E4C]"} aria-busy={mutation.isPending} data-testid={`form-${idPrefix}`}>
+    <form name={NETLIFY_FORM_NAME} method="POST" data-netlify={isNetlify ? "true" : undefined} data-netlify-honeypot={isNetlify ? "website" : undefined} onSubmit={handleSubmit(onSubmit)} noValidate className={dark ? "text-white" : "text-[#092E4C]"} aria-busy={mutation.isPending} data-testid={`form-${idPrefix}`}>
+      <input type="hidden" name="form-name" value={NETLIFY_FORM_NAME} />
       {heading && <h3 className="text-2xl font-bold leading-tight">{heading}</h3>}
       {sub && <p className={`mt-1.5 mb-5 text-[15px] ${dark ? "text-white/70" : "text-slate-600"}`}>{sub}</p>}
       <div className={`grid gap-4 ${compact ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
