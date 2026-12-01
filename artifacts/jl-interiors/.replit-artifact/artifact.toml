@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "JL Interiors"
+description = "A faster, conversion-focused rebuild of JL Interiors with original branding, content and photography, quote forms, and dedicated construction service pages."
+version = "1.0.0"
+id = "artifacts/jl-interiors"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21136
+
+[services.development]
+run = "pnpm --filter @workspace/jl-interiors run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jl-interiors", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/jl-interiors/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21136"
+BASE_PATH = "/"

@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /inquiries:
+    post:
+      operationId: submitInquiry
+      summary: Save a project inquiry
+      tags: [inquiries]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InquiryInput"
+      responses:
+        "201":
+          description: Inquiry saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryReceipt"
+        "400":
+          description: Invalid inquiry
+        "429":
+          description: Too many submissions
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    InquiryInput:
+      type: object
+      required: [name, email, service, message]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: string, maxLength: 40 }
+        service:
+          type: string
+          enum: [Commercial Construction, Residential Construction, Pre-Construction, Special Projects, Renovations, General Inquiry]
+        message: { type: string, minLength: 5, maxLength: 5000 }
+        website: { type: string, maxLength: 200 }
+    InquiryReceipt:
+      type: object
+      required: [reference, message]
+      properties:
+        reference: { type: string }
+        message: { type: string }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
