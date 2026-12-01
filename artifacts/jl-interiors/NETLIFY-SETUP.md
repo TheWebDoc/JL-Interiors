@@ -3,12 +3,17 @@
 ## 1. Upload the prepared website
 
 1. Sign in to the Netlify account that should own the client's website.
-2. Unzip `jl-interiors-netlify.zip`.
-3. Open https://app.netlify.com/drop.
-4. Drag the **jl-interiors-netlify** folder into the upload area.
-   This folder contains `index.html`, `assets`, `images`, `fonts`, `_redirects` and `_headers`.
-   Do not upload the outer folder containing this instruction file.
-5. Open the new `.netlify.app` address. Keep Wix DNS unchanged for now.
+2. Unzip `jl-interiors-netlify-ready.zip`.
+3. Open the extracted folder. `index.html`, `assets`, `images`, `fonts`,
+   `_redirects` and `_headers` must be directly inside it.
+4. If a Netlify project already exists, use its **Drop new files** or manual deploy
+   upload area. Upload this extracted folder to replace the broken deploy; do not
+   delete the project. To create a project instead, use https://app.netlify.com/drop.
+5. Open the project's `.netlify.app` address. Keep Wix DNS unchanged for now.
+
+The ZIP has `index.html` at its root, with no wrapper folder or extra instructions
+folder. Uploading the ZIP itself is only appropriate if Netlify explicitly accepts
+ZIP files in that upload area; the extracted site folder is the unambiguous option.
 
 This is a pre-built site. No API keys, database, build command or Replit subscription
 are required to run this exported copy on Netlify. Netlify's own account terms and
@@ -18,7 +23,7 @@ usage limits apply.
 
 1. In the Netlify project's **Forms** area, enable form detection if it is not enabled.
 2. If you enabled it after the first upload, open **Deploys** and upload the same
-   **jl-interiors-netlify** folder again. Detection happens during deployment.
+   extracted site folder again. Detection happens during deployment.
 3. Confirm a form named **jl-quote-request** appears.
 4. Under **Forms > Submission notifications**, add an email notification to the
    client-approved inbox. An external recipient may need to confirm the notification

@@ -30,6 +30,8 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 - Netlify exports use native Netlify Forms, while the Replit preview retains database-backed enquiries.
   **Why:** The requested Netlify website must run without a Replit API/database dependency, without breaking the existing preview.
 - Build the manual upload package with `node scripts/package-jl-netlify.mjs`. Follow `artifacts/jl-interiors/NETLIFY-SETUP.md` for form detection, notifications and domain cutover. Never change Wix DNS before testing the Netlify forms.
+- Netlify upload ZIPs must have `index.html` directly at the archive root, without a wrapper folder or sibling guide.
+  **Why:** A nested export makes it easy to upload the wrong folder and get a Netlify homepage 404.
 
 ## Product
 

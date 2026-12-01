@@ -14,9 +14,15 @@ writeFileSync(path.join(out, "NETLIFY-SETUP.md"), readFileSync(path.join(root, "
 execFileSync("python", ["-c", `
 import pathlib, zipfile
 root=pathlib.Path(${JSON.stringify(out)})
-with zipfile.ZipFile(root/'jl-interiors-netlify.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for p in sorted((root/'jl-interiors-netlify').rglob('*')):
-        if p.is_file(): z.write(p,p.relative_to(root))
-    z.write(root/'NETLIFY-SETUP.md','NETLIFY-SETUP.md')
+site=root/'jl-interiors-netlify'
+archive=root/'jl-interiors-netlify-ready.zip'
+with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+    for p in sorted(site.rglob('*')):
+        if p.is_file(): z.write(p,p.relative_to(site))
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None, 'Archive integrity check failed'
+    for required in ['index.html','_redirects','_headers']:
+        assert required in z.namelist(), f'Missing root file: {required}'
+    assert not any(n.startswith('jl-interiors-netlify/') for n in z.namelist())
 `], { cwd: root, stdio: "inherit" });
-console.log("Ready: generated-artifacts/netlify/jl-interiors-netlify.zip");
+console.log("Ready: generated-artifacts/netlify/jl-interiors-netlify-ready.zip");

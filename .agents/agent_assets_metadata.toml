@@ -14,3 +14,17 @@ mtime_ms = 1796089688125
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:51d473bf-16aa-4b3a-87b9-0c4add84a788/b4d808ba-8fe9-46f5-abd3-9cca31f660de/9f92f8ed-9b83-446b-9759-62d31386f7c6"
 storage_version_token = "1796089744411991"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "CU8nfDKpgagBTpYzipQ2e"
+uri = "file://generated-artifacts/netlify/jl-interiors-netlify-ready.zip"
+type = "unspecified"
+title = "JL Interiors — corrected Netlify ZIP"
+description = "Corrected flat upload package: index.html, routing rules and all website assets are directly at the ZIP root. Unzip and upload the extracted folder using Drop new files on the existing Netlify project."
+logical_id = "a8a3c260-9dc4-45c0-b403-25ffcd77bff1"
+content_hash = "sha256:0ec2fb1e5a1fbf3339869b476d25a983f71cb8f66e05150f00f5a5855ff1b845"
+size = 9529444
+mtime_ms = 1796089873453
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:51d473bf-16aa-4b3a-87b9-0c4add84a788/a8a3c260-9dc4-45c0-b403-25ffcd77bff1/51f8f5c1-86a8-4af0-afb5-8b261c50aa46"
+storage_version_token = "1796089886258891"
+content_type = "application/octet-stream"
