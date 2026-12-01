@@ -1,1 +1,2 @@
 - [Client branding preservation](client-branding.md) — preserve the client's original wording and visual assets when improving conversion.
+- [Netlify launch visibility](netlify-launch.md) — a successful deploy can still be private; verify signed-out access before Wix DNS cutover.
