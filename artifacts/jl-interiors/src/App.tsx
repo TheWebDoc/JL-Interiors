@@ -9,6 +9,7 @@ import { SiteLayout } from '@/components/site/layout';
 import Home from '@/pages/home';
 import { ServicesPage, ServiceDetailPage } from '@/pages/services';
 import { AboutPage, CareersPage, ContactPage, ProjectsPage, RenovationsPage } from '@/pages/pages';
+import { BlogPage, BlogPostPage } from '@/pages/blog';
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,8 @@ function Router() {
           <Route path="/projects" component={ProjectsPage} />
           <Route path="/about-us" component={AboutPage} />
           <Route path="/careers" component={CareersPage} />
+          <Route path="/blog" component={BlogPage} />
+          <Route path="/blog/:slug" component={BlogPostPage} />
           <Route path="/contact" component={ContactPage} />
           <Route path="/renovations" component={RenovationsPage} />
           <Route path="/s-projects-side-by-side" component={RenovationsPage} />
