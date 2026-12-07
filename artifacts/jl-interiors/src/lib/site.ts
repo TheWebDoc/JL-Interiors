@@ -89,6 +89,13 @@ export type Service = {
   closing?: string;
   image: string;
   imageAlt: string;
+  scopeHeading: string;
+  scopeIntro: string;
+  scopeItems: { title: string; detail: string }[];
+  processSteps: { title: string; detail: string }[];
+  projectTypes: string[];
+  faqs: { q: string; a: string }[];
+  serviceAreaNote: string;
 };
 
 export const SERVICES: Service[] = [
@@ -102,6 +109,87 @@ export const SERVICES: Service[] = [
     ],
     image: img("bbc3b919b1883805a6bad64ad264a889.jpg"),
     imageAlt: "foreman inspecting commercial construction site",
+    scopeHeading: "Full-Scope Commercial Interior Systems",
+    scopeIntro:
+      "Commercial builds demand code compliance, fire and acoustic performance, and tight coordination with mechanical, electrical, and glazing trades. We supply and install complete interior wall and ceiling packages so general contractors work with one accountable trade partner.",
+    scopeItems: [
+      {
+        title: "Steel Stud Framing & Bulkheads",
+        detail:
+          "Light-gauge steel stud framing for interior partitions, demising walls, ceiling drops, soffits, and architectural bulkheads built to architectural plan specifications.",
+      },
+      {
+        title: "Fire-Rated & Acoustic Drywall Assemblies",
+        detail:
+          "Type X fire-rated gypsum board, shaftwall assemblies, sound-attenuation batts, and resilient channel systems engineered to meet BC Building Code fire and STC requirements.",
+      },
+      {
+        title: "High-Production Boarding, Taping & Finishing",
+        detail:
+          "Coordinated boarding and finishing crews delivering Level 4 and Level 5 finishes across long corridors, open offices, and retail showrooms where critical lighting exposes every seam.",
+      },
+      {
+        title: "T-Bar & Suspended Acoustical Ceilings",
+        detail:
+          "Precision grid layout and acoustical tile installation for offices, medical clinics, institutional spaces, and retail units—coordinated around sprinklers, HVAC diffusers, and lighting.",
+      },
+      {
+        title: "Thermal & Sound Insulation",
+        detail:
+          "Batt and acoustic insulation installed directly ahead of boarding so wall cavities are closed cleanly without waiting on a separate insulation subcontractor.",
+      },
+      {
+        title: "Dedicated Site Cleanup & Deficiency Control",
+        detail:
+          "Our full-time service and cleanup crew manages scrap removal, dust control, and touch-ups throughout the build so subsequent trades walk into a clean, paint-ready space.",
+      },
+    ],
+    processSteps: [
+      {
+        title: "Plan Review & Schedule Alignment",
+        detail:
+          "We review architectural drawings, fire-rating schedules, and site logistics with your superintendent to lock in crew sizing, material deliveries, and milestone dates.",
+      },
+      {
+        title: "Framing, Insulation & Boarding",
+        detail:
+          "Our crews erect steel stud partitions, install thermal and acoustic insulation, and hang drywall cleanly around electrical, plumbing, and HVAC rough-ins.",
+      },
+      {
+        title: "Taping, Mudding & Ceiling Systems",
+        detail:
+          "Experienced finishers apply multi-coat joint compound and sanding to the specified finish level while ceiling crews install T-bar grids and acoustical tiles.",
+      },
+      {
+        title: "Walkthrough, Cleanup & Handover",
+        detail:
+          "Before painters arrive, our supervisors inspect surfaces under site lighting and our cleanup crew removes debris so the space is ready for the next phase on schedule.",
+      },
+    ],
+    projectTypes: [
+      "Multi-family condominiums & apartment buildings",
+      "Retail storefronts & shopping centres",
+      "Office tenant improvements (TIs) & corporate spaces",
+      "Medical, dental & professional clinics",
+      "Hospitality, restaurants & winery facilities",
+      "Institutional, school & civic buildings",
+    ],
+    faqs: [
+      {
+        q: "Can JL Interiors staff large multi-phase commercial and multi-family schedules?",
+        a: "Yes. With over 100 skilled drywallers and dedicated site management, we regularly staff multi-storey residential developments and large commercial fit-outs while holding aggressive general contractor timelines.",
+      },
+      {
+        q: "Do you handle both steel stud framing and T-bar ceilings alongside drywall?",
+        a: "Yes. Bundling steel stud framing, insulation, drywall boarding, taping, finishing, and T-bar acoustical ceilings under one contract eliminates trade handoff delays and keeps accountability clear.",
+      },
+      {
+        q: "How do you manage dust and cleanup on active commercial job sites?",
+        a: "Unlike crews that leave cleanup for the general contractor, JL Interiors operates a full-time service and cleanup team that keeps work zones organized, safe, and ready for following trades.",
+      },
+    ],
+    serviceAreaNote:
+      "Supporting general contractors, developers, and commercial property owners across Kelowna, West Kelowna, Lake Country, Vernon, Peachland, Summerland, and Penticton.",
   },
   {
     slug: "residential-construction",
@@ -115,6 +203,87 @@ export const SERVICES: Service[] = [
     ],
     image: img("b9040e_dd290ff17d7942ab80f0f2711df46bd5~mv2.png"),
     imageAlt: "Residential Construction",
+    scopeHeading: "Residential Drywall & Insulation Craftsmanship",
+    scopeIntro:
+      "In a home, homeowners see every wall and ceiling up close under natural Okanagan sunlight every day. Our residential crews combine production efficiency with fine finishing detail so paint, trim, and cabinetry go in without a hitch.",
+    scopeItems: [
+      {
+        title: "Custom Home Drywall Boarding",
+        detail:
+          "Accurate measuring, tight cutouts around electrical boxes and pot lights, and proper board orientation on vaulted ceilings, stairwells, and open-concept living areas.",
+      },
+      {
+        title: "Precision Taping, Mudding & Sanding",
+        detail:
+          "Multi-coat joint finishing, crisp inside and outside corner beads, and feathered seams that disappear once primer and paint are applied.",
+      },
+      {
+        title: "Smooth Level 5 & Custom Wall/Ceiling Textures",
+        detail:
+          "Whether your home calls for an ultra-smooth Level 5 finish in high-light great rooms or a consistent knockdown or subtle spray texture, we match the architectural spec cleanly.",
+      },
+      {
+        title: "Complete Residential Insulation",
+        detail:
+          "Wall, attic, rim joist, and soundproofing insulation installed cleanly right before boarding—keeping your build airtight, energy-efficient, and on schedule.",
+      },
+      {
+        title: "Moisture-Resistant & Fire-Rated Areas",
+        detail:
+          "Moisture-resistant board for bathrooms, laundry rooms, and basements, plus code-compliant fire-rated garage separations and suite assemblies.",
+      },
+      {
+        title: "Clean Homes Ready for Finishing Trades",
+        detail:
+          "We protect subfloors, keep dust contained, and sweep sites thoroughly so flooring installers, cabinetmakers, and painters can start immediately.",
+      },
+    ],
+    processSteps: [
+      {
+        title: "Site Readiness & Material Delivery",
+        detail:
+          "We verify framing, backing, and mechanical rough-ins, then stock drywall and insulation safely inside the home to protect materials from Okanagan weather swings.",
+      },
+      {
+        title: "Insulation & Drywall Installation",
+        detail:
+          "Our insulation team seals thermal cavities and sound walls, followed seamlessly by our boarders hanging walls, ceilings, and custom architectural details.",
+      },
+      {
+        title: "Multi-Coat Finishing & Texturing",
+        detail:
+          "Tapers apply tape, corner bead, and multiple coats of compound with proper cure time between passes, then sand smooth or apply your chosen texture.",
+      },
+      {
+        title: "Quality Inspection & Cleanup",
+        detail:
+          "We perform a detailed visual check across walls and ceilings, complete any touch-ups, and leave the home clean and ready for primer and paint.",
+      },
+    ],
+    projectTypes: [
+      "Custom single-family lakefront & hillside homes",
+      "Spec homes & residential subdivisions",
+      "Townhomes, duplexes & carriage houses",
+      "Secondary suites & legal basement developments",
+      "Whole-home renovations & structural additions",
+      "Garages, workshops & bonus rooms",
+    ],
+    faqs: [
+      {
+        q: "Should I choose Level 4 or Level 5 drywall finish for my home?",
+        a: "Level 4 is standard for most residential walls painted with flat or eggshell paint. Level 5 adds a full skim coat and is recommended for rooms with large Okanagan windows, grazing natural light, or darker/higher-sheen paint colours.",
+      },
+      {
+        q: "Can JL Interiors install both the insulation and the drywall in my new build?",
+        a: "Yes. Having one Kelowna contractor handle both insulation and drywall prevents scheduling gaps between trades and guarantees clear accountability for the finished wall assembly.",
+      },
+      {
+        q: "How long does drywall boarding and finishing take for a typical single-family home?",
+        a: "Most standard single-family homes take roughly one to two weeks from boarding through final sanding, depending on square footage, ceiling heights, finish level, and seasonal drying conditions.",
+      },
+    ],
+    serviceAreaNote:
+      "Trusted by custom home builders and homeowners throughout Kelowna, West Kelowna, Lake Country, Peachland, Vernon, Summerland, and Penticton.",
   },
   {
     slug: "pre-construction",
@@ -133,6 +302,75 @@ export const SERVICES: Service[] = [
     ],
     image: img("b9040e_e4da4606a805431c9c093eef82d4e116~mv2.png"),
     imageAlt: "Pre-construction planning",
+    scopeHeading: "Preventing Costly Surprises Before Framing Starts",
+    scopeIntro:
+      "Involving your drywall and insulation contractor early pays off throughout the entire build. Our estimating and project management team collaborates with architects, developers, and general contractors during pre-construction to eliminate scope gaps, optimize assemblies, and lock in realistic schedules.",
+    scopeItems: [
+      {
+        title: "Detailed Blueprint Takeoffs & Clear Pricing",
+        detail:
+          "Accurate material and labour takeoffs from architectural and structural drawings so your budget reflects real assemblies, ceiling heights, and finish specifications.",
+      },
+      {
+        title: "Value Engineering & Assembly Review",
+        detail:
+          "Practical recommendations on board thicknesses, fire-rated wall types, acoustic assemblies, and framing details that maintain code compliance while controlling cost.",
+      },
+      {
+        title: "Trade Sequencing & Milestone Scheduling",
+        detail:
+          "Coordinating when insulation, steel stud framing, boarding, taping, and ceiling grids slot in behind mechanical, electrical, and inspection milestones.",
+      },
+      {
+        title: "Material Procurement & Okanagan Climate Planning",
+        detail:
+          "Planning supplier lead times for specialty gypsum boards, acoustic tiles, and insulation, plus staging and conditioning guidelines for hot summers and cold Okanagan winters.",
+      },
+    ],
+    processSteps: [
+      {
+        title: "Drawing & Specification Intake",
+        detail:
+          "Share your architectural plans, tender documents, or preliminary sketches. We review wall schedules, finish levels, ceiling plans, and fire/sound requirements.",
+      },
+      {
+        title: "Scope Clarification & Value Options",
+        detail:
+          "We flag potential conflicts—such as bulkhead drops, shaftwall access, or Level 5 lighting zones—early when adjustments are inexpensive.",
+      },
+      {
+        title: "Transparent Written Proposal",
+        detail:
+          "You receive a clear, itemized written quote detailing exactly what is included across insulation, framing, drywall, finishing, texture, and ceilings.",
+      },
+      {
+        title: "Mobilization & Site Handoff",
+        detail:
+          "Once approved, our management team transitions the plan directly to our site supervisors and crews so execution matches the pre-construction budget and timeline.",
+      },
+    ],
+    projectTypes: [
+      "Multi-family residential tenders & phased developments",
+      "Commercial tenant build-outs & retail plazas",
+      "Custom luxury homes with complex architectural ceilings",
+      "Design-build projects requiring early budget validation",
+    ],
+    faqs: [
+      {
+        q: "How early should we bring JL Interiors into a new build?",
+        a: "As soon as preliminary architectural drawings or tender sets are available. Early input helps catch assembly and scheduling bottlenecks before framing and mechanical rough-ins lock them in.",
+      },
+      {
+        q: "Can you quote a bundled package covering insulation, framing, drywall, and ceilings?",
+        a: "Yes. Providing one unified pre-construction estimate across all six interior scopes gives you cleaner cost comparisons and fewer change orders once construction starts.",
+      },
+      {
+        q: "Do you provide reference packages for commercial and multi-family tenders?",
+        a: "Absolutely. Contact our Kelowna office and we will provide a full reference package covering our recent and ongoing Okanagan projects.",
+      },
+    ],
+    serviceAreaNote:
+      "Partnering with Okanagan builders, developers, and general contractors from early budgeting through final handover across Kelowna and the surrounding valley.",
   },
   {
     slug: "special-projects",
@@ -146,6 +384,76 @@ export const SERVICES: Service[] = [
     closing: "When it comes to special projects and flood damage repairs, trust JL Interiors to get the job done right.",
     image: img("b9040e_cda682670b4f433fb9b9be767af4ea4e~mv2.jpg"),
     imageAlt: "Renovation",
+    scopeHeading: "Restoration, Repairs & Complex Architectural Drywall",
+    scopeIntro:
+      "Not every project is a straightforward new build. Water damage, occupied commercial renovations, and custom architectural features require experienced problem-solvers who can match existing surfaces seamlessly and work cleanly inside finished properties.",
+    scopeItems: [
+      {
+        title: "Flood & Water Damage Drywall Restoration",
+        detail:
+          "Prompt replacement of flood-cut drywall and wet insulation once remediation and drying are complete, restoring walls and ceilings cleanly to pre-loss condition.",
+      },
+      {
+        title: "Seamless Patching & Texture Matching",
+        detail:
+          "Invisible repairs after plumbing leaks, electrical upgrades, or structural modifications—including careful blending of existing smooth or textured ceiling and wall finishes.",
+      },
+      {
+        title: "Architectural Features, Curves & Custom Bulkheads",
+        detail:
+          "Specialty steel stud framing and drywall work for curved walls, coffered ceilings, recessed light coves, feature fireplaces, and custom retail displays.",
+      },
+      {
+        title: "Occupied Space & Renovation Protection",
+        detail:
+          "Careful containment, floor and furniture protection, dust management, and thorough daily cleanup when working in lived-in homes or operating commercial spaces.",
+      },
+    ],
+    processSteps: [
+      {
+        title: "On-Site Assessment & Scope Review",
+        detail:
+          "We inspect the damaged or specialty area, verify moisture clearance on flood repairs, and identify the exact board, insulation, and texture match required.",
+      },
+      {
+        title: "Containment & Surface Preparation",
+        detail:
+          "Adjacent finishes, flooring, and hallways are protected before any cutting, framing, or sanding begins.",
+      },
+      {
+        title: "Precision Installation & Seamless Blending",
+        detail:
+          "We replace insulation and drywall, build custom framing details, and feather finishing coats into surrounding surfaces so transitions disappear after paint.",
+      },
+      {
+        title: "Final Cleanup & Inspection",
+        detail:
+          "Our team cleans the work area thoroughly and walks the space with you to confirm every repair and detail meets our quality standard.",
+      },
+    ],
+    projectTypes: [
+      "Flood, burst pipe & insurance drywall restorations",
+      "Kitchen, basement & whole-home renovation tie-ins",
+      "Custom architectural ceilings, soffits & curved walls",
+      "Commercial space reconfigurations & after-hours repairs",
+      "Acoustic upgrades & soundproofing retrofits",
+    ],
+    faqs: [
+      {
+        q: "Can you match my existing ceiling or wall texture after flood damage?",
+        a: "Yes. Our finishers have extensive experience blending new patches and full wall replacements into existing smooth, knockdown, and spray-textured surfaces.",
+      },
+      {
+        q: "When should JL Interiors come in during a flood restoration?",
+        a: "Reach out as soon as water extraction and drying are underway. We can review the scope early and schedule insulation and drywall replacement immediately once moisture readings are cleared.",
+      },
+      {
+        q: "Do you take on custom renovation drywall in occupied homes?",
+        a: "Yes. We protect existing floors and adjacent rooms, control dust carefully, and rely on our cleanup crew to leave your home tidy.",
+      },
+    ],
+    serviceAreaNote:
+      "Fast, reliable specialty drywall and flood restoration service for homeowners, strata councils, and businesses across Kelowna and the Okanagan Valley.",
   },
 ];
 

@@ -1,13 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { LOGO, NAV, PHONE, PHONE_HREF, TEAM, SERVICES, EMAIL } from "@/lib/site";
 
 function Header() {
   const [loc] = useLocation();
   const [open, setOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  useEffect(() => setOpen(false), [loc]);
+  useEffect(() => {
+    setOpen(false);
+    setMobileServicesOpen(false);
+  }, [loc]);
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 12);
     h();
@@ -36,12 +40,53 @@ function Header() {
             <img src={LOGO} alt="JL Interiors Drywall & Insulation Logo" className="h-14 w-auto" width={159} height={91} />
           </Link>
           <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className={`relative px-3 py-2 font-nav text-[15px] tracking-wide transition-colors ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C] hover:text-[#2B5672]"}`} aria-current={active(n.href) ? "page" : undefined} data-testid={`link-nav-${n.label.toLowerCase().replace(/\s/g, "-")}`}>
-                {n.label}
-                <span className={`absolute left-3 right-3 -bottom-0.5 h-[2px] bg-[#FD5521] origin-left transition-transform duration-300 ${active(n.href) ? "scale-x-100" : "scale-x-0"}`} />
-              </Link>
-            ))}
+            {NAV.map((n) =>
+              n.href === "/services" ? (
+                <div key={n.href} className="relative group" data-testid="nav-services-dropdown">
+                  <Link
+                    href={n.href}
+                    className={`relative px-3 py-2 font-nav text-[15px] tracking-wide transition-colors inline-flex items-center gap-1 ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C] hover:text-[#2B5672]"}`}
+                    aria-current={active(n.href) ? "page" : undefined}
+                    data-testid="link-nav-services"
+                  >
+                    {n.label}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden />
+                    <span className={`absolute left-3 right-3 -bottom-0.5 h-[2px] bg-[#FD5521] origin-left transition-transform duration-300 ${active(n.href) ? "scale-x-100" : "scale-x-0"}`} />
+                  </Link>
+                  <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-3 z-50 w-72">
+                    <div className="bg-white border border-[hsl(var(--border))] border-t-2 border-t-[#FD5521] shadow-[0_18px_40px_-16px_rgba(9,46,76,0.35)] py-2">
+                      {SERVICES.map((s) => {
+                        const subHref = `/services/${s.slug}`;
+                        const subActive = loc === subHref;
+                        return (
+                          <Link
+                            key={s.slug}
+                            href={subHref}
+                            className={`block px-5 py-3 transition-colors border-b border-[hsl(var(--border))]/60 last:border-b-0 ${subActive ? "bg-[#F7F7F7] text-[#FD5521]" : "text-[#092E4C] hover:bg-[#F7F7F7] hover:text-[#FD5521]"}`}
+                            data-testid={`link-nav-service-${s.slug}`}
+                          >
+                            <div className="font-display text-[14px] font-bold tracking-tight">{s.title}</div>
+                            <div className="mt-0.5 text-xs text-slate-500 line-clamp-1">{s.short}</div>
+                          </Link>
+                        );
+                      })}
+                      <Link
+                        href="/services"
+                        className="flex items-center justify-between px-5 py-2.5 bg-[#092E4C] text-white font-nav text-xs uppercase tracking-[0.16em] hover:bg-[#0c3a60] transition-colors mt-1"
+                        data-testid="link-nav-services-all"
+                      >
+                        View All Services <ArrowRight className="h-3.5 w-3.5 text-[#FD5521]" aria-hidden />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link key={n.href} href={n.href} className={`relative px-3 py-2 font-nav text-[15px] tracking-wide transition-colors ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C] hover:text-[#2B5672]"}`} aria-current={active(n.href) ? "page" : undefined} data-testid={`link-nav-${n.label.toLowerCase().replace(/\s/g, "-")}`}>
+                  {n.label}
+                  <span className={`absolute left-3 right-3 -bottom-0.5 h-[2px] bg-[#FD5521] origin-left transition-transform duration-300 ${active(n.href) ? "scale-x-100" : "scale-x-0"}`} />
+                </Link>
+              ),
+            )}
           </nav>
           <div className="flex items-center gap-3">
             <Link href="/contact" className="btn-accent hidden sm:inline-flex !py-3 !px-5" data-testid="link-header-quote">Get a Quote</Link>
@@ -53,11 +98,46 @@ function Header() {
         {open && (
           <div id="mobile-nav" className="lg:hidden fixed inset-x-0 top-[76px] bottom-0 bg-white overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
             <nav aria-label="Mobile" className="px-5 py-4 flex flex-col">
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className={`py-4 border-b border-[hsl(var(--border))] text-2xl font-display font-bold flex justify-between items-center ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C]"}`} data-testid={`link-mobile-${n.label.toLowerCase().replace(/\s/g, "-")}`}>
-                  {n.label} <ArrowRight className="h-5 w-5 opacity-40" aria-hidden />
-                </Link>
-              ))}
+              {NAV.map((n) =>
+                n.href === "/services" ? (
+                  <div key={n.href} className="border-b border-[hsl(var(--border))]">
+                    <div className="flex items-center justify-between">
+                      <Link href={n.href} className={`py-4 flex-1 text-2xl font-display font-bold ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C]"}`} data-testid="link-mobile-services">
+                        {n.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesOpen((v) => !v)}
+                        aria-expanded={mobileServicesOpen}
+                        aria-label="Toggle service pages"
+                        className="h-11 w-11 grid place-items-center text-[#092E4C]"
+                        data-testid="button-mobile-services-toggle"
+                      >
+                        <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180 text-[#FD5521]" : "opacity-60"}`} aria-hidden />
+                      </button>
+                    </div>
+                    {mobileServicesOpen && (
+                      <div className="pb-4 pl-4 flex flex-col gap-1 border-l-2 border-[#FD5521] ml-1 mb-2">
+                        {SERVICES.map((s) => (
+                          <Link
+                            key={s.slug}
+                            href={`/services/${s.slug}`}
+                            className={`py-2 font-nav text-base flex items-center justify-between ${loc === `/services/${s.slug}` ? "text-[#FD5521] font-medium" : "text-slate-700 hover:text-[#092E4C]"}`}
+                            data-testid={`link-mobile-service-${s.slug}`}
+                          >
+                            {s.title}
+                            <ArrowRight className="h-4 w-4 opacity-40" aria-hidden />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link key={n.href} href={n.href} className={`py-4 border-b border-[hsl(var(--border))] text-2xl font-display font-bold flex justify-between items-center ${active(n.href) ? "text-[#FD5521]" : "text-[#092E4C]"}`} data-testid={`link-mobile-${n.label.toLowerCase().replace(/\s/g, "-")}`}>
+                    {n.label} <ArrowRight className="h-5 w-5 opacity-40" aria-hidden />
+                  </Link>
+                ),
+              )}
               <Link href="/contact" className="btn-accent justify-center mt-6">Get a Quote</Link>
               <a href={PHONE_HREF} className="btn-ghost justify-center mt-3 text-[#092E4C]"><Phone className="h-4 w-4" aria-hidden /> Call {PHONE}</a>
             </nav>

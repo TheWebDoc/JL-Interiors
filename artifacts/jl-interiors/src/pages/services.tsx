@@ -1,5 +1,5 @@
 import { Link, useParams } from "wouter";
-import { ArrowRight, ArrowUpRight, Check, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { CtaBand, PageHero, Reveal, useSeo } from "@/components/site/common";
 import { PHONE, PHONE_HREF, SERVICES, img } from "@/lib/site";
@@ -100,6 +100,79 @@ export function ServiceDetailPage() {
           <img src={s.image} alt={s.imageAlt} loading="lazy" className="w-full aspect-[4/5] object-cover" />
         </Reveal>
       </section>
+
+      {/* WHAT'S INCLUDED */}
+      <section className="bg-white border-t border-[hsl(var(--border))] py-20">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="max-w-3xl">
+            <span className="eyebrow">Scope of Work</span>
+            <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-[#092E4C]">{s.scopeHeading}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-700">{s.scopeIntro}</p>
+          </div>
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {s.scopeItems.map((item, i) => (
+              <div key={item.title} className="bg-[#F7F7F7] border border-[hsl(var(--border))] border-t-2 border-t-[#FD5521] p-6">
+                <span className="font-nav text-xs uppercase tracking-[0.2em] text-[#FD5521]">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-xl font-bold text-[#092E4C]">{item.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS & PROJECT TYPES */}
+      <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 grid lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-7">
+          <span className="eyebrow">How We Work</span>
+          <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-[#092E4C]">Our {s.title} Process</h2>
+          <ol className="mt-8 border-t border-[hsl(var(--border))]">
+            {s.processSteps.map((step, i) => (
+              <li key={step.title} className="py-6 border-b border-[hsl(var(--border))] flex gap-5">
+                <span className="font-nav text-sm font-medium text-[#FD5521] w-7 shrink-0 pt-1">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#092E4C]">{step.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-slate-700">{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="lg:col-span-5 bg-[#092E4C] text-white blueprint p-7 md:p-9 border-t-4 border-[#FD5521]">
+          <span className="eyebrow">Project Types</span>
+          <h3 className="mt-4 text-2xl font-bold tracking-tight">Where This Service Fits Best</h3>
+          <ul className="mt-6 space-y-3.5">
+            {s.projectTypes.map((type) => (
+              <li key={type} className="flex gap-3 text-white/85 text-[15px] leading-relaxed">
+                <Check className="h-5 w-5 shrink-0 text-[#FD5521] mt-0.5" aria-hidden />
+                <span>{type}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 pt-6 border-t border-white/15 flex gap-2.5 text-sm text-white/75 leading-relaxed">
+            <MapPin className="h-4 w-4 shrink-0 text-[#FD5521] mt-1" aria-hidden />
+            <span>{s.serviceAreaNote}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQS */}
+      <section className="bg-white border-t border-[hsl(var(--border))] py-20">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <span className="eyebrow">Common Questions</span>
+          <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-[#092E4C]">{s.title} FAQs</h2>
+          <dl className="mt-10 grid md:grid-cols-3 gap-6">
+            {s.faqs.map((faq) => (
+              <div key={faq.q} className="bg-[#F7F7F7] border border-[hsl(var(--border))] p-6">
+                <dt className="font-display text-lg font-bold text-[#092E4C] leading-snug">{faq.q}</dt>
+                <dd className="mt-3 text-[15px] leading-relaxed text-slate-700">{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <section id="enquire" className="bg-white scroll-mt-24 border-y border-[hsl(var(--border))]">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
