@@ -23,6 +23,18 @@ export function useSeo(title: string, description: string, image?: string) {
     set("property", "og:url", window.location.href);
     set("name", "twitter:title", title);
     set("name", "twitter:description", description);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const rawPath = window.location.pathname.startsWith(base)
+      ? window.location.pathname.slice(base.length) || "/"
+      : window.location.pathname || "/";
+    const cleanPath = rawPath === "/" ? "/" : rawPath.replace(/\/+$/, "");
+    canonical.setAttribute("href", `https://jlinteriors.ca${cleanPath}`);
     window.scrollTo(0, 0);
   }, [title, description, image]);
 }

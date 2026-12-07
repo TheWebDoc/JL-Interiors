@@ -136,9 +136,9 @@ function renderBlock(block: BlogBlock, index: number) {
     case "ul":
       return (
         <ul key={index} className="mt-6 space-y-4">
-          {block.items.map((item) => (
+          {block.items.map((item, i) => (
             <li
-              key={item.lead}
+              key={item.lead ?? `${index}-${i}`}
               className="flex gap-3.5 text-[17px] leading-[1.72] text-slate-700"
             >
               <Check
@@ -146,8 +146,14 @@ function renderBlock(block: BlogBlock, index: number) {
                 aria-hidden
               />
               <span>
-                <strong className="font-semibold text-[#092E4C]">{item.lead}</strong>{" "}
-                {item.text}
+                {item.lead ? (
+                  <>
+                    <strong className="font-semibold text-[#092E4C]">{item.lead}</strong>{" "}
+                    {item.text}
+                  </>
+                ) : (
+                  item.text
+                )}
               </span>
             </li>
           ))}
@@ -203,6 +209,7 @@ export function BlogPostPage() {
 
   if (!post) return <NotFound />;
 
+  const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug);
   const headings = post.blocks.filter(
     (b): b is Extract<BlogBlock, { type: "h2" }> => b.type === "h2",
   );
@@ -299,6 +306,48 @@ export function BlogPostPage() {
           </div>
         </aside>
       </section>
+
+      {otherPosts.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 md:px-8 pb-20">
+          <span className="eyebrow">More from the Blog</span>
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            {otherPosts.map((other) => (
+              <Link
+                key={other.slug}
+                href={`/blog/${other.slug}`}
+                className="group bg-white border border-[hsl(var(--border))] hover:border-[#FD5521] transition-colors flex flex-col"
+                data-testid={`link-other-blog-${other.slug}`}
+              >
+                <div className="overflow-hidden relative bg-[#092E4C]">
+                  <img
+                    src={other.image}
+                    alt={other.imageAlt}
+                    loading="lazy"
+                    className="w-full aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-0 left-0 bg-[#092E4C] text-white font-nav text-xs uppercase tracking-[0.2em] px-3 py-1.5">
+                    {other.category}
+                  </span>
+                </div>
+                <div className="p-6 flex justify-between items-start gap-4 flex-1">
+                  <div>
+                    <div className="font-display text-xl font-bold text-[#092E4C] group-hover:text-[#FD5521] transition-colors">
+                      {other.title}
+                    </div>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {other.description}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    className="h-5 w-5 shrink-0 text-[#FD5521] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 mt-1"
+                    aria-hidden
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <CtaBand />
     </>

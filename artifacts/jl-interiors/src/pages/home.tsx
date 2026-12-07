@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { CtaBand, GalleryTile, Lightbox, Reveal, useLightbox, useSeo } from "@/components/site/common";
 import { HOME_PROJECTS, PARTNERS, PHONE, PHONE_HREF, SERVICES, STATS, img } from "@/lib/site";
@@ -36,6 +36,35 @@ const HOME_SERVICE_LABELS = [
   { label: "Restoration & Renovation", href: "/services/special-projects" },
 ];
 
+const WHY_CHOOSE_ITEMS = [
+  {
+    title: "Serving the Okanagan Since 2012",
+    body: "Over a decade of proven performance across Kelowna’s residential, multi-family, and commercial construction markets.",
+  },
+  {
+    title: "High Workmanship Standards",
+    body: "Skilled boarders, tapers, and finishers backed by strict quality control and a full-time service and cleanup team.",
+  },
+  {
+    title: "Every Project Size & Type",
+    body: "From custom single-family homes, renovations, and drywall repairs to multi-family developments and commercial builds.",
+  },
+  {
+    title: "Reliable Scheduling at Scale",
+    body: "With over 100 skilled drywallers on staff, we keep tight construction timelines moving without cutting corners.",
+  },
+];
+
+const OKANAGAN_COMMUNITIES = [
+  "Kelowna",
+  "West Kelowna",
+  "Lake Country",
+  "Vernon",
+  "Peachland",
+  "Summerland",
+  "Penticton",
+];
+
 export default function Home() {
   useSeo(
     "JL Interiors | Drywall Contractor in Kelowna & the Okanagan",
@@ -52,12 +81,13 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-5 md:px-8 py-14 md:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <span className="eyebrow animate-in fade-in duration-700">JL Interiors – Drywall Done Right.</span>
-            <h1 className="mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl font-bold tracking-tight">
-              <span className="block animate-in fade-in slide-in-from-bottom-4 duration-700">Quality Craftsmanship.</span>
-              <span className="block animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both">Trusted Service.</span>
-              <span className="block text-[#FD5521] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both">Built to Last.</span>
+            <h1 className="mt-6 text-[2.4rem] leading-[1.04] sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-700">
+              Drywall Contractors in Kelowna &amp; the Okanagan
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/80">From new construction and custom homes to renovations, we handle projects of all sizes.</p>
+            <p className="mt-5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white/95 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both">
+              Quality Craftsmanship. Trusted Service. <span className="text-[#FD5521]">Built to Last.</span>
+            </p>
+            <p className="mt-4 max-w-xl text-lg text-white/80">From new construction and custom homes to renovations, we handle projects of all sizes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#hero-quote" className="btn-accent lg:hidden" data-testid="link-hero-quote">Get a Quote <ArrowRight className="h-4 w-4" aria-hidden /></a>
               <Link href="/projects" className="btn-ghost text-white hover:!bg-white hover:!text-[#092E4C] hover:!border-white" data-testid="link-hero-work">Our Work</Link>
@@ -72,6 +102,67 @@ export default function Home() {
           <div id="hero-quote" className="lg:col-span-5 scroll-mt-28">
             <div className="bg-white p-6 md:p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,.6)] border-t-4 border-[#FD5521] animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200 fill-mode-both">
               <InquiryForm idPrefix="hero" compact heading="Get a Quote" sub="Tell us about your project, or call our Kelowna office directly." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRO & WHY CHOOSE US */}
+      <section className="bg-white border-b border-[hsl(var(--border))]">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-6">
+            <span className="eyebrow">Full-Service Drywall &amp; Insulation</span>
+            <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-[#092E4C]">
+              Complete Drywall Services Across Kelowna &amp; the Okanagan
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-700">
+              JL Interiors provides end-to-end interior finishing for new construction, custom homes, multi-family developments, commercial spaces, and residential renovations. Our team handles drywall boarding, taping, mudding, smooth and textured finishing, drywall repairs, insulation, steel stud framing, and T-bar acoustical ceilings under one roof.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-slate-700">
+              Whether you are a homeowner planning a renovation or a general contractor managing a large-scale build, we coordinate seamlessly with other trades so every wall and ceiling is delivered clean, level, and ready for paint.
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-[hsl(var(--border))]">
+              <div className="flex items-center gap-2 font-nav text-xs uppercase tracking-[0.2em] text-[#2B5672]">
+                <MapPin className="h-4 w-4 text-[#FD5521]" aria-hidden />
+                Communities We Serve
+              </div>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {OKANAGAN_COMMUNITIES.map((city) => (
+                  <li
+                    key={city}
+                    className="bg-[#F7F7F7] border border-[hsl(var(--border))] px-3 py-1.5 font-nav text-xs uppercase tracking-[0.14em] text-[#092E4C]"
+                  >
+                    {city}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 bg-[#F7F7F7] border border-[hsl(var(--border))] border-t-4 border-t-[#FD5521] p-7 md:p-9">
+            <span className="eyebrow">Why Choose Us</span>
+            <h3 className="mt-4 text-2xl md:text-3xl font-bold tracking-tight text-[#092E4C]">
+              Built on Craftsmanship, Reliability &amp; Clean Job Sites
+            </h3>
+            <ul className="mt-6 space-y-5">
+              {WHY_CHOOSE_ITEMS.map((item) => (
+                <li key={item.title} className="flex gap-3.5">
+                  <Check className="h-5 w-5 shrink-0 text-[#FD5521] mt-1" aria-hidden />
+                  <div>
+                    <div className="font-display font-bold text-[#092E4C]">{item.title}</div>
+                    <p className="mt-1 text-[15px] leading-relaxed text-slate-700">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 pt-6 border-t border-[hsl(var(--border))] flex flex-wrap items-center gap-4">
+              <a href="#hero-quote" className="btn-accent" data-testid="link-why-choose-quote">
+                Request a Free Quote <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+              <a href={PHONE_HREF} className="inline-flex items-center gap-2 font-display font-bold text-[#092E4C] hover:text-[#FD5521]">
+                <Phone className="h-4 w-4 text-[#FD5521]" aria-hidden /> {PHONE}
+              </a>
             </div>
           </div>
         </div>

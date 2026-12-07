@@ -4,7 +4,7 @@ export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; id: string; text: string }
   | { type: "h3"; text: string }
-  | { type: "ul"; items: { lead: string; text: string }[] }
+  | { type: "ul"; items: { lead?: string; text: string }[] }
   | { type: "ol"; items: { lead: string; text: string }[] }
   | { type: "ctaLink"; before: string; label: string; href: string; after: string };
 
@@ -309,6 +309,262 @@ export const BLOG_POSTS: BlogPost[] = [
         label: "jlinteriors.ca",
         href: "https://www.jlinteriors.ca/",
         after: " to learn more or to get in touch about your next project.",
+      },
+    ],
+  },
+  {
+    slug: "insulation-and-drywall-together-kelowna",
+    title: "Need Insulation and Drywall Installed Together in Kelowna? Here's What to Look For",
+    description:
+      "Looking for a contractor who handles insulation and drywall together in Kelowna? Learn why bundling both trades saves time and money, and what to look for when hiring.",
+    category: "Project Planning",
+    date: "December 7, 2026",
+    dateIso: "2026-12-07",
+    readTime: "6 min read",
+    image: img("bbc3b919b1883805a6bad64ad264a889.jpg"),
+    imageAlt: "Foreman inspecting a Kelowna construction site for insulation and drywall",
+    blocks: [
+      {
+        type: "p",
+        text: "A combined insulation and drywall contractor is a single company that handles both scopes under one contract, one schedule, and one accountability structure. It manages insulation installation and all drywall work without splitting those trades between separate businesses.",
+      },
+      {
+        type: "p",
+        text: "If you are building or renovating in Kelowna and want one contractor to handle both trades, that instinct is sound. Bundling these two scopes simplifies your schedule. It reduces the number of people you need to manage. It also removes a common source of finger-pointing when problems appear.",
+      },
+      {
+        type: "p",
+        text: "This post explains why the single-contractor approach works and what can go wrong when you split the trades. It also covers what a full-scope contractor should actually provide and how to evaluate whoever you are considering hiring.",
+      },
+      {
+        type: "h2",
+        id: "why-one-contractor-for-both",
+        text: "Why Are You Searching for One Contractor to Do Both?",
+      },
+      {
+        type: "p",
+        text: "Insulation and drywall are closely linked in sequence: insulation goes in first, drywall goes up next, and each trade's work directly affects the other's. When the same company owns both scopes, the handoff between them is an internal decision — not a negotiation between two separate businesses.",
+      },
+      {
+        type: "p",
+        text: "That matters for several practical reasons:",
+      },
+      {
+        type: "ul",
+        items: [
+          {
+            lead: "Scheduling is simpler.",
+            text: "One call books both crews. You are not coordinating start dates between two companies who have never worked together before.",
+          },
+          {
+            lead: "Accountability is clearer.",
+            text: "If a problem shows up after boarding — a cold wall, an uneven surface, a gap at a rim joist — there is no debate about whose fault it is. One contractor owns the whole outcome.",
+          },
+          {
+            lead: "Transitions move faster.",
+            text: "When the insulation crew and the drywall crew are from the same company, the second team can follow closely behind the first without waiting for a third-party inspection that resets the clock.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Searching for a combined contractor is not laziness or corner-cutting. It is a reasonable project management decision, and it is exactly how professional general contractors and developers approach it.",
+      },
+      {
+        type: "h2",
+        id: "what-goes-wrong-splitting-trades",
+        text: "What Goes Wrong When You Split the Two Trades",
+      },
+      {
+        type: "p",
+        text: "Hiring separate insulation and drywall contractors looks straightforward on paper. In practice, it introduces risk at every handoff.",
+      },
+      { type: "h3", text: "Scheduling Gaps" },
+      {
+        type: "p",
+        text: "Insulation and drywall must happen in a tight sequence. If your insulation contractor finishes and your drywall contractor is not ready, the job site sits idle. If the drywall crew arrives before insulation is fully complete, they either wait on-site or leave and lose momentum. Either way, your timeline slips.",
+      },
+      { type: "h3", text: "Accountability Gaps" },
+      {
+        type: "p",
+        text: "When two separate contractors share a wall cavity, disputes follow. If boarding reveals that insulation was not installed correctly — missing coverage, compression around pipes, air gaps at corners — each contractor may blame the other. You are left in the middle, paying for a resolution you should never have needed.",
+      },
+      { type: "h3", text: "Quality Gaps" },
+      {
+        type: "p",
+        text: "A drywall crew that did not watch the insulation go in has no feel for what is behind the board. They are working blind. An insulation installer who knows a different crew will close the wall has less incentive to be meticulous about penetrations and edges. When both scopes belong to one company, the team finishing the wall cares about what went into it.",
+      },
+      { type: "h3", text: "Communication Overhead" },
+      {
+        type: "p",
+        text: "Managing two trades means two sets of contracts, two invoices, two insurance certificates to verify, and two scheduling conversations every time something shifts. That overhead adds up quickly on larger builds where the scope is already complex.",
+      },
+      {
+        type: "h2",
+        id: "what-combined-scope-includes",
+        text: "What Does a Combined Insulation and Drywall Scope Actually Include?",
+      },
+      {
+        type: "p",
+        text: "A contractor who genuinely handles both trades end-to-end should be able to cover the following services. When you are interviewing candidates, use this list to test whether their offering is complete.",
+      },
+      { type: "h3", text: "Insulation" },
+      {
+        type: "ul",
+        items: [
+          {
+            text: "Supply and installation of insulation appropriate to the wall, floor, and ceiling assemblies in your project",
+          },
+          {
+            text: "Coverage of rim joists, headers, and other thermal bridging points",
+          },
+          {
+            text: "Coordination with other trades — plumbers, electricians — who have already roughed in before insulation goes in",
+          },
+        ],
+      },
+      { type: "h3", text: "Drywall Boarding" },
+      {
+        type: "ul",
+        items: [
+          { text: "Hanging drywall panels on wood or steel stud framing" },
+          { text: "Proper panel layout to minimize joints and support finish quality" },
+          { text: "Fire-rated assemblies where required by code" },
+        ],
+      },
+      { type: "h3", text: "Taping, Mudding, and Finishing" },
+      {
+        type: "ul",
+        items: [
+          { text: "Tape and compound application across all joints and corners" },
+          { text: "Multiple coats of mud with sanding between passes" },
+          {
+            text: "Level of finish appropriate to the surface — a painted wall needs a higher finish level than a surface that will receive tile or heavy texture",
+          },
+        ],
+      },
+      { type: "h3", text: "Texturing" },
+      {
+        type: "ul",
+        items: [
+          {
+            text: "Application of spray or hand-applied texture to match the specified look — smooth, orange peel, knockdown, or similar",
+          },
+        ],
+      },
+      { type: "h3", text: "Ceiling Systems" },
+      {
+        type: "ul",
+        items: [
+          {
+            text: "T-bar grid installation for suspended acoustical ceilings, common in commercial and multi-family spaces",
+          },
+          { text: "Acoustical tile placement and fitting" },
+        ],
+      },
+      { type: "h3", text: "Steel Stud Framing" },
+      {
+        type: "ul",
+        items: [
+          {
+            text: "Light gauge steel framing for interior partitions, used frequently in commercial builds and multi-family common areas",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "If a contractor can handle every item on this list, you have a genuinely full-scope provider. If they handle insulation and boarding but subcontract taping or texturing, you need to understand who that subcontractor is and how quality is managed.",
+      },
+      {
+        type: "h2",
+        id: "residential-vs-commercial-combined",
+        text: "Residential vs. Commercial: Does It Matter for a Combined Contractor?",
+      },
+      {
+        type: "p",
+        text: "Yes, it matters — and it matters more than many people expect. The skills overlap, but the demands are different enough that experience in one does not guarantee competence in the other.",
+      },
+      { type: "h3", text: "Single-Family Residential" },
+      {
+        type: "p",
+        text: "On a custom home or a detached residential renovation, the priority is finish quality and careful coordination with other trades. Walls are visible and finishes are scrutinized closely. The homeowner is often on-site. A contractor working in this environment needs attention to detail and the patience to work around cabinetry, trim, and millwork schedules.",
+      },
+      { type: "h3", text: "Multi-Family Developments" },
+      {
+        type: "p",
+        text: "Condominiums, townhouses, and apartment buildings add layers of complexity. Fire separation between units is a code requirement that affects both insulation and drywall assembly choices. Sound transmission between units matters to future residents.",
+      },
+      {
+        type: "p",
+        text: "Volume is also a factor. A crew must maintain consistent quality across dozens of identical rooms while keeping the overall schedule on track. A contractor who has only done single detached homes may struggle to scale to this demand.",
+      },
+      { type: "h3", text: "Commercial Builds" },
+      {
+        type: "p",
+        text: "Commercial projects frequently involve steel stud framing, T-bar ceiling systems, and open-plan spaces with long, exposed drywall runs. Coordination with mechanical and electrical trades is more intensive than on residential work.",
+      },
+      {
+        type: "p",
+        text: "Inspection timelines and phased occupancy requirements can further complicate sequencing. A contractor experienced in commercial work understands these dynamics and can plan the scope accordingly.",
+      },
+      {
+        type: "p",
+        text: "When you are evaluating a contractor, ask directly about their experience in the project type you are building. A strong answer includes examples of comparable projects, not just a general claim that they handle everything.",
+      },
+      {
+        type: "h2",
+        id: "five-things-to-check-before-hiring",
+        text: "Five Things to Check Before You Hire",
+      },
+      {
+        type: "p",
+        text: "Use this checklist when evaluating any Kelowna contractor for a combined insulation and drywall scope.",
+      },
+      {
+        type: "ol",
+        items: [
+          {
+            lead: "Crew size and depth.",
+            text: "A single-person operation or a small crew cannot reliably staff multiple phases of a larger project without delays. Ask how many drywallers they can put on a job and whether they maintain a dedicated team or rely on day labor. A company with a substantial, consistent crew can hold your schedule even when the unexpected happens.",
+          },
+          {
+            lead: "Scheduling reliability.",
+            text: "Ask how they handle scheduling conflicts between jobs. What happens if another project runs long and your start date is affected? A contractor with real scheduling infrastructure — not just a general promise — will be able to describe how they manage it.",
+          },
+          {
+            lead: "Cleanup and site management.",
+            text: "Drywall is a notoriously messy trade. Dust from cutting and sanding migrates throughout a structure if it is not controlled. A contractor who treats cleanup as part of the job — not an afterthought — protects your finishes, your HVAC system, and the other trades working alongside them. Ask whether they have dedicated cleanup staff or whether cleanup falls to the installation crew at the end of a shift.",
+          },
+          {
+            lead: "Local track record in the Okanagan.",
+            text: "A contractor who has worked extensively in Kelowna and the broader Okanagan understands the local building codes, the inspection timelines at the City of Kelowna, and the general contractors and developers who operate in the region. That local knowledge shortens the learning curve on your project.",
+          },
+          {
+            lead: "Scope flexibility.",
+            text: "Your project may need only boarding and taping, or it may need the full sequence from insulation through finished texture. A contractor worth hiring can adapt to the scope you actually have, not just the scope they prefer to sell.",
+          },
+        ],
+      },
+      {
+        type: "h2",
+        id: "who-handles-insulation-and-drywall-kelowna",
+        text: "Who Handles Insulation and Drywall Together in Kelowna?",
+      },
+      {
+        type: "p",
+        text: "JL Interiors is a Kelowna-based insulation and drywall contractor serving residential and commercial projects throughout the Okanagan. Founded in 2012, the company works on projects ranging from single-family homes to multi-family developments and commercial builds.",
+      },
+      {
+        type: "p",
+        text: "Their services cover the full sequence: insulation, drywall boarding, taping and mudding, texturing, T-bar and acoustical ceiling systems, and steel stud framing. With a crew of over 100 skilled drywallers and a full-time service and cleanup team, JL Interiors handles projects at scale. That scale does not come at the cost of scheduling reliability or site cleanliness — two areas where smaller crews often fall short.",
+      },
+      {
+        type: "ctaLink",
+        before:
+          "If you are planning a build or renovation in Kelowna and you want a single contractor to own both the insulation and drywall scope, JL Interiors is worth contacting. You can reach them through their website at ",
+        label: "jlinteriors.ca",
+        href: "https://www.jlinteriors.ca/",
+        after: ".",
       },
     ],
   },
